@@ -18,7 +18,7 @@ itue301-exam-24aiml049-A/
 │   ├── middleware/      # requestLogger, authGuard, authorize, validateParcel, 404 & errorHandler
 │   ├── models/          # Customer, Hub, Parcel Mongoose schemas
 │   ├── routes/          # /api/v1 Express routers
-│   ├── seed/            # Hub seed script (5 hubs, 1 paused)
+│   ├── seed/            # Hub seed script (20 Gujarat hubs, 1 paused)
 │   ├── utils/           # node-cache instance
 │   ├── .env.example
 │   ├── package.json
@@ -86,7 +86,7 @@ This API reaches **Level 2** of the Richardson Maturity Model because it models 
 | Build Configuration | Main JS Bundle Size | AgentPanel Chunk |
 | --- | --- | --- |
 | Before lazy loading (`import AgentPanel`) | 247.01 kB (gzip: 81.72 kB) | Bundled inside main JS |
-| After lazy loading (`React.lazy` + `Suspense`) | 241.85 kB (gzip: 80.80 kB) | `AgentPanel-B2c0s5jZ.js` — 6.49 kB (gzip: 2.27 kB) |
+| After lazy loading (`React.lazy` + `Suspense`) | 241.79 kB (gzip: 80.85 kB) | `AgentPanel-CF8E5bGe.js` — 6.49 kB (gzip: 2.26 kB) |
 
 ---
 

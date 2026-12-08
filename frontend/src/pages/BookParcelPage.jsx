@@ -3,6 +3,33 @@ import { useNavigate } from 'react-router-dom';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
+const GUJARAT_DROP_CITIES = [
+  'Ahmedabad',
+  'Surat',
+  'Vadodara',
+  'Rajkot',
+  'Anand',
+  'Nadiad',
+  'Gandhinagar',
+  'Bhavnagar',
+  'Jamnagar',
+  'Junagadh',
+  'Bharuch',
+  'Navsari',
+  'Vapi',
+  'Mehsana',
+  'Morbi',
+  'Gandhidham',
+  'Valsad',
+  'Palanpur',
+  'Surendranagar',
+  'Bhuj',
+  'Porbandar',
+  'Godhra',
+  'Ankleshwar',
+  'Dahod'
+];
+
 export default function BookParcelPage() {
   const { token, logout } = useAuth();
   const navigate = useNavigate();
@@ -10,7 +37,7 @@ export default function BookParcelPage() {
   const [hubs, setHubs] = useState([]);
   const [hubsLoading, setHubsLoading] = useState(true);
   const [originHubId, setOriginHubId] = useState('');
-  const [destinationCity, setDestinationCity] = useState('Salem');
+  const [destinationCity, setDestinationCity] = useState('Surat');
   const [weightKg, setWeightKg] = useState('2');
   const [serviceType, setServiceType] = useState('express');
 
@@ -127,24 +154,19 @@ export default function BookParcelPage() {
             </div>
 
             <div className="field">
-              <label htmlFor="toCity">Destination city</label>
-              <input
+              <label htmlFor="toCity">Destination station / city</label>
+              <select
                 id="toCity"
-                list="city-suggestions"
-                type="text"
                 value={destinationCity}
                 onChange={(e) => setDestinationCity(e.target.value)}
-                placeholder="Enter destination city"
                 required
-              />
-              <datalist id="city-suggestions">
-                <option value="Salem" />
-                <option value="Erode" />
-                <option value="Tiruppur" />
-                <option value="Madurai" />
-                <option value="Thanjavur" />
-                <option value="Coimbatore" />
-              </datalist>
+              >
+                {GUJARAT_DROP_CITIES.map((city) => (
+                  <option key={city} value={city}>
+                    {city}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="field">
@@ -199,13 +221,9 @@ export default function BookParcelPage() {
                   ? `₹${estimatedCharge.toLocaleString('en-IN')}`
                   : '–'}
               </p>
-              <p className="mono small">
-                {isWeightValid
-                  ? `(₹50 + ₹20 × ${parsedWeight} kg)${
-                      serviceType === 'express' ? ' × 1.5 express' : ''
-                    }`
-                  : 'Enter a weight from 0.1 to 30 kg'}
-              </p>
+              {!isWeightValid && (
+                <p className="mono small">Enter a weight from 0.1 to 30 kg</p>
+              )}
             </div>
 
             {error && (
